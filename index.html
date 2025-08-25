@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تجربة Firebase</title>
+</head>
+<body>
+  <h2>📦 إضافة منتج جديد</h2>
+  
+  <input id="name" type="text" placeholder="اسم المنتج"><br><br>
+  <input id="price" type="number" placeholder="السعر"><br><br>
+  <input id="qty" type="number" placeholder="الكمية"><br><br>
+  <button onclick="saveData()">💾 حفظ</button>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js"></script>
+
+  <script>
+    // إعدادات Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYiNmm_zMk2-nAOKolSWOCctJFvLmzDgY",
+      authDomain: "dilovan-mobail.firebaseapp.com",
+      databaseURL: "https://dilovan-mobail-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "dilovan-mobail",
+      storageBucket: "dilovan-mobail.appspot.com",
+      messagingSenderId: "810315687480",
+      appId: "1:810315687480:web:f124b761252e526dd1e8cd",
+      measurementId: "G-ZM7LT9ETDK"
+    };
+
+    // تشغيل Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // دالة الحفظ
+    function saveData() {
+      let name = document.getElementById("name").value;
+      let price = document.getElementById("price").value;
+      let qty = document.getElementById("qty").value;
+
+      if(name === "" || price === "" || qty === ""){
+        alert("❌ يرجى ملء جميع الحقول");
+        return;
+      }
+
+      // مرجع المنتجات
+      const ref = db.ref("products").push();
+
+      ref.set({
+        name: name,
+        price: price,
+        quantity: qty,
+        time: new Date().toISOString()
+      }).then(() => {
+        alert("✅ تم حفظ المنتج بنجاح!");
+      }).catch((error) => {
+        alert("⚠️ خطأ: " + error);
+      });
+    }
+  </script>
+</body>
+</html>
